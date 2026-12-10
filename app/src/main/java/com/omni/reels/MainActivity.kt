@@ -72,7 +72,7 @@ class MainActivity : AppCompatActivity() {
     private fun handleIncomingShareIntent(intent: Intent?) {
         if (intent?.action != Intent.ACTION_SEND) return
         val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
-        val urlRegex = Regex("https?://[^\s]+", RegexOption.IGNORE_CASE)
+        val urlRegex = Regex("""https?://[^\s]+""", RegexOption.IGNORE_CASE)
         val foundUrls = urlRegex.findAll(sharedText).map { it.value.trim() }.toList()
         if (foundUrls.isEmpty()) return
 
